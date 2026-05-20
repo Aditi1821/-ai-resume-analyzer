@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Resume Analyzer — Powered by Claude AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+            <rect width="36" height="36" rx="10" fill="url(#lg1)"/>
+            <path d="M10 26l3.5-14h2.5l3.5 10 3.5-10H25.5L29 26h-2.5l-2.5-9-3.5 9h-2.5l-3.5-9-2.5 9H10z" fill="white" opacity="0.95"/>
+            <defs>
+              <linearGradient id="lg1" x1="0" y1="0" x2="36" y2="36">
+                <stop offset="0%" stop-color="#6366f1"/>
+                <stop offset="100%" stop-color="#a855f7"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-name">AI Resume Analyzer</h1>
+          <p class="brand-sub">Powered by Claude AI</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container">
+      <h2 class="hero-title">Get Expert AI Feedback on Your Resume</h2>
+      <p class="hero-desc">Upload your resume and receive instant analysis — ATS score, strengths, weaknesses, skill gaps, and actionable improvement suggestions.</p>
+      <div class="hero-features">
+        <span class="feature-pill">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          ATS Compatibility
+        </span>
+        <span class="feature-pill">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Skill Gap Analysis
+        </span>
+        <span class="feature-pill">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Improvement Suggestions
+        </span>
+        <span class="feature-pill">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+          Keyword Optimization
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="container">
+
+      <!-- INPUT GRID -->
+      <div class="input-grid">
+
+        <!-- Upload Card -->
+        <div class="card">
+          <h3 class="card-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+              <polyline points="17 8 12 3 7 8"/>
+              <line x1="12" y1="3" x2="12" y2="15"/>
+            </svg>
+            Upload Resume
+          </h3>
+
+          <div class="drop-zone" id="dropZone">
+            <div id="dzEmpty">
+              <svg class="dz-icon" width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="12" y1="18" x2="12" y2="12"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+              <p class="dz-title">Drag &amp; drop your resume</p>
+              <p class="dz-sub">PDF or TXT &bull; Max 10MB</p>
+              <label class="btn-browse" for="fileInput">Choose File</label>
+              <input type="file" id="fileInput" accept=".pdf,.txt" hidden />
+            </div>
+
+            <div id="dzSelected" style="display:none">
+              <div class="selected-file">
+                <div class="selected-icon">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                  </svg>
+                </div>
+                <div class="selected-info">
+                  <p class="selected-name" id="fileName">resume.pdf</p>
+                  <p class="selected-size" id="fileSize">0 KB</p>
+                </div>
+                <button class="btn-remove" id="removeFile" title="Remove">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                  </svg>
+                </button>
+              </div>
+              <p class="selected-ready">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+                Ready to analyze
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Job Description Card -->
+        <div class="card">
+          <h3 class="card-title">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <line x1="8" y1="8" x2="16" y2="8"/>
+              <line x1="8" y1="12" x2="16" y2="12"/>
+              <line x1="8" y1="16" x2="12" y2="16"/>
+            </svg>
+            Job Description
+            <span class="badge-optional">Optional</span>
+          </h3>
+          <p class="card-desc">Paste the job description for targeted ATS analysis and skill gap detection.</p>
+          <textarea
+            id="jobDescription"
+            class="textarea"
+            placeholder="Paste the job description here for targeted analysis — skill matching, ATS keywords, and compatibility scoring specific to this role..."
+          ></textarea>
+        </div>
+      </div>
+
+      <!-- Analyze Button -->
+      <div class="analyze-row">
+        <button class="btn-analyze" id="analyzeBtn" disabled>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/>
+            <path d="M21 21l-4.35-4.35"/>
+          </svg>
+          Analyze Resume
+        </button>
+        <p class="analyze-note" id="analyzeNote">Upload a resume to get started</p>
+      </div>
+
+      <!-- Results Container -->
+      <div id="results" style="display:none"></div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <p>AI Resume Analyzer &bull; Built with <strong>Claude AI</strong> by Anthropic</p>
+    </div>
+  </footer>
+
+  <!-- LOADING OVERLAY -->
+  <div class="loading-overlay" id="loadingOverlay" style="display:none">
+    <div class="loading-card">
+      <div class="spinner-wrap">
+        <svg class="spinner-svg" width="64" height="64" viewBox="0 0 64 64">
+          <circle cx="32" cy="32" r="26" stroke="#e2e8f0" stroke-width="5" fill="none"/>
+          <circle cx="32" cy="32" r="26" stroke="url(#sGrad)" stroke-width="5" fill="none"
+            stroke-dasharray="55 109" stroke-linecap="round">
+            <animateTransform attributeName="transform" type="rotate"
+              from="0 32 32" to="360 32 32" dur="0.85s" repeatCount="indefinite"/>
+          </circle>
+          <defs>
+            <linearGradient id="sGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#6366f1"/>
+              <stop offset="100%" stop-color="#a855f7"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+      <h3 class="loading-title">Analyzing your resume…</h3>
+      <p class="loading-sub">Claude AI is carefully reviewing every detail</p>
+      <div class="load-steps">
+        <div class="load-step" id="lstep1">
+          <span class="lstep-dot"></span> Extracting resume content
+        </div>
+        <div class="load-step" id="lstep2">
+          <span class="lstep-dot"></span> AI analysis in progress
+        </div>
+        <div class="load-step" id="lstep3">
+          <span class="lstep-dot"></span> Generating recommendations
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

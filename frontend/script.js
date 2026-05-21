@@ -82,7 +82,7 @@ dropZone.addEventListener("drop", (e) => {
   if (file) setFile(file);
 });
 dropZone.addEventListener("click", (e) => {
-  if (!e.target.closest(".btn-remove") && !selectedFile) fileInput.click();
+  if (!e.target.closest(".btn-remove") && !e.target.closest(".btn-browse") && !selectedFile) fileInput.click();
 });
 
 // ── Loading steps animation ─────────────────────

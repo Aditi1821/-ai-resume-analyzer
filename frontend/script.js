@@ -2,7 +2,9 @@
    AI Resume Analyzer — Frontend Script
    ============================================ */
 
-const API_URL = "http://192.168.1.182:5000";
+const API_URL = window.location.hostname === 'localhost' || window.location.hostname === '0.0.0.0'
+  ? "http://localhost:5000"
+  : `http://${window.location.hostname}:5000`;
 
 // ── State ──────────────────────────────────────
 let selectedFile = null;
